@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordGlue - 100 English Connectors - Interactive CEFR Guide</title>
+    <!-- Tailwind CSS para un diseño interactivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Modo amigable para dislexia: Tipografía de alta legibilidad */
+        .dyslexic-mode {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif !important;
+            letter-spacing: 0.12em !important;
+            word-spacing: 0.22em !important;
+            line-height: 1.8 !important;
+        }
+        /* Estilos de modo de alto contraste */
+        .high-contrast-mode {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+        }
+        .high-contrast-mode .bg-white {
+            background-color: #121212 !important;
+            color: #ffffff !important;
+            border-color: #ffffff !important;
+        }
+        .high-contrast-mode .text-slate-800, 
+        .high-contrast-mode .text-slate-900, 
+        .high-contrast-mode .text-indigo-950 {
+            color: #ffffff !important;
+        }
+        .high-contrast-mode .text-slate-500,
+        .high-contrast-mode .text-slate-600 {
+            color: #e2e8f0 !important;
+        }
+        /* Estilos para el efecto 3D de las Flashcards al girar */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Altura fija para evitar desplazamientos bruscos de diseño con las imágenes dinámicas */
+        .h-custom-card {
+            height: 35rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen transition-colors duration-300">
+
+    <!-- Encabezado y Navegación principal de la App -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 tracking-tight">WordGlue</h1>
+                    <p class="text-xs text-slate-500 font-medium">Learn, practice, and master sentence transitions sorted by CEFR Levels</p>
+                </div>
+            </div>
+            
+            <!-- Pestañas de Navegación de Vistas -->
+            <nav class="flex bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchView('table')" id="tab-table" class="nav-tab px-4 py-2 text-sm font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition-all duration-200">
+                    🔍 Table & Filters
+                </button>
+                <button onclick="switchView('cards')" id="tab-cards" class="nav-tab px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200">
+                    🗂️ Flashcards
+                </button>
+                <button onclick="switchView('quiz')" id="tab-quiz" class="nav-tab px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200">
+                    🎮 Practice Quiz
+                </button>
+                <button onclick="switchView('games')" id="tab-games" class="nav-tab px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200">
+                    🕹️ Dynamic Games
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- ================= VISTA: TABLA Y FILTROS ================= -->
+        <section id="view-table" class="space-y-6">
+            
+            <!-- Tarjetas de estadísticas de nivel CEFR -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                <div onclick="filterByLevel('all')" id="card-all" class="level-card cursor-pointer bg-indigo-50 border-2 border-indigo-500 rounded-2xl p-4 transition-all duration-200 hover:shadow-md text-center">
+                    <p class="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">All Levels</p>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">100</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Total connectors</p>
+                </div>
+                <div onclick="filterByLevel('A1')" id="card-a1" class="level-card cursor-pointer bg-white border-2 border-slate-100 rounded-2xl p-4 transition-all duration-200 hover:border-slate-300 hover:shadow-md text-center">
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">A1 Beginner</p>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">20</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Basic linkage</p>
+                </div>
+                <div onclick="filterByLevel('A2')" id="card-a2" class="level-card cursor-pointer bg-white border-2 border-slate-100 rounded-2xl p-4 transition-all duration-200 hover:border-slate-300 hover:shadow-md text-center">
+                    <p class="text-[10px] font-bold text-teal-600 uppercase tracking-wider">A2 Elementary</p>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">20</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Routine transitions</p>
+                </div>
+                <div onclick="filterByLevel('B1')" id="card-b1" class="level-card cursor-pointer bg-white border-2 border-slate-100 rounded-2xl p-4 transition-all duration-200 hover:border-slate-300 hover:shadow-md text-center">
+                    <p class="text-[10px] font-bold text-sky-600 uppercase tracking-wider">B1 Intermediate</p>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">20</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Coherent arguments</p>
+                </div>
+                <div onclick="filterByLevel('B2')" id="card-b2" class="level-card cursor-pointer bg-white border-2 border-slate-100 rounded-2xl p-4 transition-all duration-200 hover:border-slate-300 hover:shadow-md text-center">
+                    <p class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">B2 Upper-Int</p>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">20</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Complex structure</p>
+                </div>
+                <div onclick="filterByLevel('C1')" id="card-c1" class="level-card cursor-pointer bg-white border-2 border-slate-100 rounded-2xl p-4 transition-all duration-200 hover:border-slate-300 hover:shadow-md text-center">
+                    <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">C1 Advanced</p>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">20</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Fluent prose</p>
+                </div>
+            </div>
+
+            <!-- Buscador y Barra de Acciones -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row items-center gap-4 justify-between">
+                    <!-- Buscador en tiempo real -->
+                    <div class="relative w-full md:max-w-md">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </span>
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Search connector, definition, or example..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none">
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+                        <button onclick="toggleFavoritesFilter()" id="btn-favs" class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium hover:bg-slate-50 transition-all text-slate-700">
+                            <svg id="icon-fav-filter" class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                            </svg>
+                            <span>Favorites (<span id="fav-count">0</span>)</span>
+                        </button>
+                        <button onclick="exportToCSV()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm font-medium hover:bg-slate-900 transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>Export CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chips de Filtros Activos -->
+                <div id="filter-chips" class="flex flex-wrap gap-2 items-center text-xs text-slate-500 hidden">
+                    <span>Active filters:</span>
+                    <span id="chip-level" class="bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full font-medium flex items-center gap-1.5">
+                        Level
+                        <button onclick="filterByLevel('all')" class="hover:text-indigo-900 font-bold">&times;</button>
+                    </span>
+                    <span id="chip-fav" class="bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full font-medium flex items-center gap-1.5 hidden">
+                        Only Favorites
+                        <button onclick="toggleFavoritesFilter()" class="hover:text-amber-900 font-bold">&times;</button>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tabla de Datos (Escritorio) / Cuadrícula de Tarjetas (Móvil) -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <!-- Vista de Tabla para Escritorio -->
+                <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider font-bold border-b border-slate-200">
+                                <th class="py-4 px-6 w-16 text-center">No.</th>
+                                <th class="py-4 px-6 w-36">CEFR Level</th>
+                                <th class="py-4 px-6 w-44">Connector</th>
+                                <th class="py-4 px-6 w-64">Definition / Synonym</th>
+                                <th class="py-4 px-6">Contextual Example & Notes</th>
+                                <th class="py-4 px-6 w-28 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Filas cargadas dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Vista de Tarjetas para Móviles -->
+                <div id="cards-container-mobile" class="grid grid-cols-1 gap-4 p-4 md:hidden">
+                    <!-- Tarjetas cargadas dinámicamente -->
+                </div>
+
+                <!-- Mensaje de Estado Vacío -->
+                <div id="no-results" class="py-16 text-center hidden">
+                    <div class="text-slate-300 mb-3 flex justify-center">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-slate-900 font-semibold text-lg">No connectors found</h4>
+                    <p class="text-slate-500 text-sm mt-1">Try to adjust your keywords or clear active filters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VISTA: FLASHCARDS ================= -->
+        <section id="view-cards" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm max-w-2xl mx-auto">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Study Flashcards</h2>
+                        <p class="text-xs text-slate-500">Click on the card to flip it and reveal the details</p>
+                    </div>
+                    <div class="text-sm bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-semibold">
+                        Card <span id="card-current-index">1</span> of <span id="card-total-count">100</span>
+                    </div>
+                </div>
+
+                <!-- Contenedor Giratorio 3D de las Tarjetas -->
+                <div class="perspective-1000 h-custom-card w-full mb-6 cursor-pointer" onclick="flipCard()">
+                    <div id="flashcard-inner" class="transform-style-3d transition-transform duration-500 h-full w-full relative">
+                        
+                        <!-- Lado Frontal (Connector e Ilustración Vectorial) -->
+                        <div class="backface-hidden absolute inset-0 bg-gradient-to-tr from-indigo-600 to-indigo-800 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg overflow-hidden">
+                            <!-- Diseño de fondo sutil -->
+                            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+                                    <defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5"/></pattern></defs>
+                                    <rect width="100%" height="100%" fill="url(#grid)" />
+                                </svg>
+                            </div>
+
+                            <div class="relative z-10 flex justify-between items-center">
+                                <span class="text-xs bg-indigo-500/50 text-indigo-100 px-3 py-1 rounded-full font-bold" id="flashcard-front-category">A1 Level</span>
+                                <span class="text-xs font-bold text-indigo-300" id="flashcard-front-text-semantic">Category Badge</span>
+                            </div>
+
+                            <!-- Caja de Ilustración Dinámica -->
+                            <div class="relative z-10 w-full h-40 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl overflow-hidden flex flex-col items-center justify-center my-4 p-2 transition-all">
+                                <div id="flashcard-svg-container" class="w-20 h-20 text-white transition-transform hover:scale-110 duration-300">
+                                    <!-- Icono vectorial inyectado dinámicamente -->
+                                </div>
+                                <span id="flashcard-img-caption" class="text-[10px] tracking-wider uppercase font-semibold text-indigo-200 mt-2">Visual Mapping</span>
+                            </div>
+
+                            <div class="relative z-10 text-center">
+                                <h3 class="text-4xl font-extrabold tracking-tight" id="flashcard-front-word">And</h3>
+                                <p class="text-indigo-200 text-[9px] mt-2 uppercase tracking-widest font-extrabold">Tap to see definition & examples</p>
+                            </div>
+
+                            <div class="relative z-10 flex justify-between items-center text-xs text-indigo-200">
+                                <span id="flashcard-front-num">No. 1</span>
+                                <button onclick="speakText(event, 'word')" class="p-2 hover:bg-indigo-500/30 rounded-lg transition-colors text-white" title="Pronounce connector">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Lado Posterior (Definición, Ejemplo, Imagen del Ejemplo, Controles de Audio) -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-lg text-slate-800 overflow-y-auto">
+                            <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                                <span class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-bold" id="flashcard-back-category">A1 Level</span>
+                                <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Detail & Context</span>
+                            </div>
+                            
+                            <!-- Foto representativa del ejemplo del conector -->
+                            <div class="w-full h-36 rounded-xl overflow-hidden bg-slate-100 border border-slate-100 relative mt-3 mb-1">
+                                <img id="flashcard-back-image" src="" alt="Example Contextual Graphic" class="w-full h-full object-cover transition-opacity duration-300 opacity-0" onload="this.classList.remove('opacity-0')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-2 left-3 text-[10px] bg-slate-900/70 text-slate-100 px-2 py-0.5 rounded-full font-medium pointer-events-none">Example Visual Context</span>
+                            </div>
+                            
+                            <div class="my-auto space-y-4">
+                                <div class="text-center">
+                                    <h4 class="text-xl font-extrabold text-indigo-950 leading-snug" id="flashcard-back-translation">In addition to; joins words or ideas</h4>
+                                    <p class="text-slate-400 text-[9px] uppercase tracking-wider font-extrabold mt-1">Primary Definition</p>
+                                </div>
+                                <div class="border-t border-slate-100 pt-3 space-y-3">
+                                    <div class="flex flex-col gap-1 text-left bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] font-bold text-indigo-600 uppercase tracking-wide">Context Sentence</span>
+                                            <!-- Botón lector del enunciado del ejemplo -->
+                                            <button onclick="speakText(event, 'example')" class="text-indigo-600 hover:text-indigo-800 transition-colors p-1" title="Read this sentence aloud">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <p class="text-sm font-semibold text-slate-800 italic" id="flashcard-back-ex-en"></p>
+                                    </div>
+                                    
+                                    <!-- Botón interactivo de reproducción de voz completo -->
+                                    <button onclick="speakText(event, 'example')" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition-all text-xs" title="Hear example sentence spoken aloud">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                        </svg>
+                                        <span>Hear Example Sentence</span>
+                                    </button>
+
+                                    <div id="flashcard-note-box" class="bg-amber-50/70 p-2.5 rounded-lg border border-amber-100 text-[11px] text-amber-800">
+                                        <span class="font-bold text-amber-900 block mb-0.5">Grammar Note:</span>
+                                        <p id="flashcard-back-note" class="italic"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center text-[10px] text-slate-400 mt-2">
+                                <span id="flashcard-back-num">No. 1</span>
+                                <span class="font-bold uppercase tracking-wider text-slate-300">Tap to Flip back</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Controles de navegación de Flashcards -->
+                <div class="flex justify-between items-center">
+                    <button onclick="prevCard()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold hover:bg-slate-50 text-slate-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Previous
+                    </button>
+                    
+                    <button onclick="toggleCardFavorite()" class="p-3 rounded-full border border-slate-200 text-slate-400 hover:text-amber-500 hover:bg-amber-50 transition-colors" id="card-fav-btn">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="card-fav-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                        </svg>
+                    </button>
+
+                    <button onclick="nextCard()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+                        Next <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VISTA: QUIZ PRACTICE ================= -->
+        <section id="view-quiz" class="hidden max-w-2xl mx-auto space-y-6">
+            
+            <!-- Pantalla de Inicio del Quiz -->
+            <div id="quiz-start-screen" class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm text-center space-y-6">
+                <div class="w-16 h-16 bg-amber-50 text-amber-500 rounded-2xl mx-auto flex items-center justify-center shadow-inner">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 .364l-.707 .707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-bold text-slate-900">CEFR Transition Assessment</h2>
+                    <p class="text-sm text-slate-500 font-medium">Evaluate your mastery of the 100 connectors. This practice set consists of 10 randomized items based on your selected levels.</p>
+                </div>
+
+                <!-- Filtros de Nivel para el Quiz -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-left space-y-3">
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Select levels to include in the quiz:</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 text-xs font-bold cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="quiz-lvl-a1" checked class="rounded text-indigo-600 focus:ring-indigo-500"> A1
+                        </label>
+                        <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 text-xs font-bold cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="quiz-lvl-a2" checked class="rounded text-indigo-600 focus:ring-indigo-500"> A2
+                        </label>
+                        <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 text-xs font-bold cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="quiz-lvl-b1" checked class="rounded text-indigo-600 focus:ring-indigo-500"> B1
+                        </label>
+                        <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 text-xs font-bold cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="quiz-lvl-b2" checked class="rounded text-indigo-600 focus:ring-indigo-500"> B2
+                        </label>
+                        <label class="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 text-xs font-bold cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="quiz-lvl-c1" checked class="rounded text-indigo-600 focus:ring-indigo-500"> C1
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors shadow-md shadow-indigo-100">
+                    Start Level Quiz
+                </button>
+            </div>
+
+            <!-- Pantalla del Juego de Quiz Activo -->
+            <div id="quiz-play-screen" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                <!-- Progreso del Quiz -->
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-400">Question <span id="quiz-current-q">1</span> of 10</span>
+                    <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Correct: <span id="quiz-score-live">0</span></span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-indigo-600 h-full w-[10%] transition-all duration-300"></div>
+                </div>
+
+                <!-- Ilustración Vectorial Temática para el Quiz -->
+                <div class="w-full h-32 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center p-4">
+                    <div id="quiz-svg-container" class="w-16 h-16 transition-transform duration-300">
+                        <!-- Icono dinámico inyectado aquí -->
+                    </div>
+                </div>
+
+                <!-- Pregunta -->
+                <div class="space-y-2">
+                    <span class="text-xs text-indigo-600 font-extrabold uppercase tracking-wider" id="quiz-q-level">A1 Level</span>
+                    <h3 class="text-lg font-bold text-slate-900 leading-snug" id="quiz-q-text">What is the correct meaning of "However"?</h3>
+                </div>
+
+                <!-- Opciones de Respuesta -->
+                <div class="grid grid-cols-1 gap-3" id="quiz-options-container">
+                    <!-- Botones inyectados dinámicamente -->
+                </div>
+
+                <!-- Bloque de Retroalimentación Detallado del Quiz -->
+                <div id="quiz-feedback-block" class="hidden rounded-xl border p-4 space-y-3 transition-all duration-300">
+                    <div class="flex items-start gap-3">
+                        <div id="quiz-feedback-icon" class="p-2 rounded-lg mt-0.5">
+                            <!-- Icono SVG inyectado -->
+                        </div>
+                        <div class="space-y-1">
+                            <h4 id="quiz-feedback-title" class="font-extrabold text-sm">Correct Status</h4>
+                            <p id="quiz-feedback-text" class="text-xs text-slate-600 leading-relaxed">Detailed grammatical breakdown explaining why the choice works in structural contexts.</p>
+                        </div>
+                    </div>
+                    <!-- Refuerzo del contexto con ejemplo -->
+                    <div class="bg-white/60 p-3 rounded-lg border border-slate-100 text-xs">
+                        <span class="font-bold text-slate-500 uppercase tracking-wider block mb-1">Sentence Context:</span>
+                        <p id="quiz-feedback-sentence" class="italic font-semibold text-slate-700">"Example sentence showcasing correct syntax."</p>
+                    </div>
+                </div>
+
+                <!-- Botón Continuar -->
+                <div class="flex justify-end hidden" id="quiz-next-container">
+                    <button onclick="quizNextQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-6 rounded-xl flex items-center gap-2 transition-all shadow-md shadow-indigo-100">
+                        Next Question <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pantalla de Resultados Finales del Quiz -->
+            <div id="quiz-result-screen" class="hidden bg-white rounded-2xl border border-slate-200 p-8 shadow-sm text-center space-y-6">
+                <div class="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-full mx-auto flex items-center justify-center">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"></path>
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-bold text-slate-900">Quiz Completed!</h2>
+                    <p class="text-slate-500 font-medium text-sm">CEFR transition connectors assessment breakdown</p>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 max-w-sm mx-auto flex justify-around items-center">
+                    <div>
+                        <span class="block text-3xl font-extrabold text-indigo-600" id="quiz-final-score">8/10</span>
+                        <span class="text-xs text-slate-400 font-bold">Score</span>
+                    </div>
+                    <div class="h-10 w-px bg-slate-200"></div>
+                    <div>
+                        <span class="block text-3xl font-extrabold text-slate-900" id="quiz-final-percentage">80%</span>
+                        <span class="text-xs text-slate-400 font-bold">Accuracy</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 max-w-md mx-auto">
+                    <button onclick="resetQuiz()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-6 rounded-xl transition-colors">
+                        Retry Quiz
+                    </button>
+                    <button onclick="switchView('table')" class="w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors shadow-md shadow-indigo-100">
+                        View Table
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= VISTA: ACTIVIDADES DINÁMICAS ================= -->
+        <section id="view-games" class="hidden space-y-6">
+            <!-- Anunciador de Lector de Pantalla de Accesibilidad para inclusión -->
+            <div id="game-live-announcer" class="sr-only" aria-live="polite"></div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                <!-- Panel de Funciones de Accesibilidad e Inclusión -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col md:flex-row gap-4 items-center justify-between text-xs text-slate-700">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">♿</span>
+                        <div>
+                            <span class="font-bold text-slate-900 block">Accessibility & Inclusion Features:</span>
+                            <span class="text-slate-500 text-[11px]">(Toggle specialized visual, auditory, and reading aids)</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="flex items-center gap-1.5 cursor-pointer bg-white px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition-all font-semibold">
+                            <input type="checkbox" id="acc-tts" onchange="toggleAccTTS()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                            🔊 Voice Guidance (TTS)
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer bg-white px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition-all font-semibold">
+                            <input type="checkbox" id="acc-dyslexic" onchange="toggleAccDyslexic()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                            🔤 Readability Font
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer bg-white px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition-all font-semibold">
+                            <input type="checkbox" id="acc-contrast" onchange="toggleAccContrast()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                            🌓 High Contrast
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between border-b border-slate-100 pb-4 mb-6 gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Interactive Game Arena</h2>
+                        <p class="text-xs text-slate-500">Pick an active game mode to challenge your vocabulary and structural speed</p>
+                    </div>
+                    <!-- Selectores de Modo de Juego -->
+                    <div class="flex bg-slate-100 p-1 rounded-xl">
+                        <button onclick="switchGameMode('match')" id="btn-mode-match" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition-all duration-200">
+                            ⚡ Match-O-Matic
+                        </button>
+                        <button onclick="switchGameMode('bridge')" id="btn-mode-bridge" class="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200">
+                            🌉 Connector Bridge
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel de Juego 1: Match-O-Matic -->
+                <div id="game-match-panel" class="space-y-6">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <h3 class="text-lg font-extrabold">Match-O-Matic</h3>
+                            <p class="text-xs text-indigo-100">Quickly match the English connector to its correct definition/synonym. Achieve the highest streak!</p>
+                        </div>
+                        <div class="flex items-center gap-4 text-center">
+                            <div class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/20">
+                                <span class="block text-[10px] uppercase font-bold text-indigo-200">Score</span>
+                                <span id="match-score" class="text-xl font-extrabold">0</span>
+                            </div>
+                            <div class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/20">
+                                <span class="block text-[10px] uppercase font-bold text-indigo-200">Streak</span>
+                                <span id="match-streak" class="text-xl font-extrabold text-amber-300">0 🔥</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filtro de Niveles para el Juego de Conectar Cartas -->
+                    <div class="flex flex-wrap gap-2 items-center text-xs justify-center bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="font-bold text-slate-500">Dealt Levels:</span>
+                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="match-lvl-a1" checked class="rounded text-indigo-600 focus:ring-indigo-500"> A1
+                        </label>
+                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="match-lvl-a2" checked class="rounded text-indigo-600 focus:ring-indigo-500"> A2
+                        </label>
+                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="match-lvl-b1" checked class="rounded text-indigo-600 focus:ring-indigo-500"> B1
+                        </label>
+                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="match-lvl-b2" class="rounded text-indigo-600 focus:ring-indigo-500"> B2
+                        </label>
+                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                            <input type="checkbox" id="match-lvl-c1" class="rounded text-indigo-600 focus:ring-indigo-500"> C1
+                        </label>
+                        <button onclick="startMatchGame()" class="ml-auto bg-indigo-600 text-white font-bold px-4 py-1.5 rounded-lg text-xs hover:bg-indigo-700 shadow-md">
+                            Deal Cards 🃏
+                        </button>
+                    </div>
+
+                    <!-- Cuadrícula de Cartas -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 min-h-[220px]" id="match-grid">
+                        <!-- Las cartas se inyectan dinámicamente -->
+                    </div>
+
+                    <!-- Área de Retroalimentación Educativa para Match-O-Matic (Éxitos y Errores) -->
+                    <div id="match-feedback-box" class="hidden p-4 rounded-xl border border-emerald-100 bg-emerald-50/50 text-xs text-emerald-950 space-y-2 transition-all">
+                        <div class="flex items-center gap-2">
+                            <span id="match-feedback-icon" class="bg-emerald-600 text-white rounded-full p-1 flex items-center justify-center w-5 h-5 text-[10px] font-bold">✓</span>
+                            <span id="match-feedback-title" class="font-bold text-sm">Educational Feedback & Match Breakdown</span>
+                        </div>
+                        <p id="match-feedback-text" class="leading-relaxed">Correctly match a pair of cards to reveal pedagogical tips, grammar rules, and contextual hints right here!</p>
+                    </div>
+                </div>
+
+                <!-- Panel de Juego 2: Connector Bridge -->
+                <div id="game-bridge-panel" class="hidden space-y-6">
+                    <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <h3 class="text-lg font-extrabold">Connector Bridge</h3>
+                            <p class="text-xs text-emerald-100">Help the vehicle cross safely by bridging the sentence gap with the correct logical connector!</p>
+                        </div>
+                        <div class="flex items-center gap-4 text-center">
+                            <div class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/20">
+                                <span class="block text-[10px] uppercase font-bold text-emerald-200">Bridges Crossed</span>
+                                <span id="bridge-score" class="text-xl font-extrabold">0/5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Escenario Visual del Puente -->
+                    <div class="relative bg-slate-900 rounded-2xl p-6 h-48 overflow-hidden flex flex-col justify-between border border-slate-800 shadow-inner">
+                        <!-- Estrellas de fondo -->
+                        <div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+                        <!-- Lados del abismo -->
+                        <div class="absolute bottom-0 left-0 w-[30%] h-16 bg-slate-700 border-t-4 border-slate-500 flex items-center justify-center rounded-tr-lg">
+                            <span class="text-xs font-bold text-slate-300">Premise A</span>
+                        </div>
+                        <div class="absolute bottom-0 right-0 w-[30%] h-16 bg-slate-700 border-t-4 border-slate-500 flex items-center justify-center rounded-tl-lg">
+                            <span class="text-xs font-bold text-slate-300">Premise B</span>
+                        </div>
+
+                        <!-- Espacio del Puente a rellenar -->
+                        <div id="bridge-gap-slot" class="absolute bottom-0 left-[30%] right-[30%] h-16 border-t-4 border-dashed border-indigo-500 bg-indigo-950/40 flex items-center justify-center transition-all">
+                            <span id="bridge-slot-text" class="text-xs font-extrabold text-indigo-400 tracking-wider">TAP CONNECTOR BELOW</span>
+                        </div>
+
+                        <!-- Vehículo animado -->
+                        <div id="bridge-car" class="absolute bottom-16 left-4 text-2xl transition-all duration-1000 ease-in-out transform scale-x-[-1] z-20">
+                            🚗
+                        </div>
+
+                        <!-- Indicador de dificultad de puente -->
+                        <div class="absolute top-4 left-4 bg-slate-800/80 border border-slate-700 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold" id="bridge-difficulty">
+                            A1 Level
+                        </div>
+                    </div>
+
+                    <!-- Enunciado Activo del Puente -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-100 text-center space-y-2">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Bridging Puzzle</span>
+                        <p id="bridge-sentence" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed italic">
+                            <!-- Enunciado inyectado dinámicamente -->
+                        </p>
+                    </div>
+
+                    <!-- Opciones de Respuesta del Puente -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="bridge-options">
+                        <!-- Opciones cargadas dinámicamente -->
+                    </div>
+
+                    <!-- Caja de Comentarios para el Puente -->
+                    <div id="bridge-feedback-box" class="hidden p-4 rounded-xl border transition-all duration-300 text-xs">
+                        <div class="flex items-start gap-3">
+                            <div id="bridge-feedback-badge" class="rounded-lg p-2 font-extrabold text-[10px] uppercase tracking-widest text-white mt-0.5">
+                                STATUS
+                            </div>
+                            <div class="space-y-1 flex-1">
+                                <h4 id="bridge-feedback-title" class="font-extrabold text-sm text-slate-900">Grammar Rationale</h4>
+                                <p id="bridge-feedback-text" class="text-slate-600 leading-relaxed">Select a connector and test the bridge to view structural tips and detailed grammatical notes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <button onclick="startBridgeGame()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5">
+                            🔄 Restart Challenge
+                        </button>
+                        <button id="btn-test-bridge" onclick="testConnectorBridge()" disabled class="px-5 py-2.5 bg-slate-300 text-slate-500 font-bold rounded-xl text-xs cursor-not-allowed transition-all shadow-md">
+                            🌉 Test Bridge
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Caja de Notificación Temporal flotante (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50 text-sm">
+        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span id="toast-message">Copied to clipboard</span>
+    </div>
+
+    <script>
+        // Arreglo completo con los 100 conectores mapeados por niveles CEFR A1, A2, B1, B2, C1 (20 por nivel)
+        const rawConnectors = [
+            // ================== LEVEL A1 ==================
+            { num: 1, level: "A1", english: "And", meaning: "Used to connect words, clauses, or additional ideas", exEnglish: "I bought a book and a pen.", note: "Highly common additive conjunction", semantic: "Addition", keyword: "book" },
+            { num: 2, level: "A1", english: "Also", meaning: "In addition; too; likewise", exEnglish: "She speaks French, and she also knows some German.", note: "Typically placed before verbs or after auxiliary verbs", semantic: "Addition", keyword: "languages" },
+            { num: 3, level: "A1", english: "Too", meaning: "Also; as well; in addition", exEnglish: "Are you coming to the party too?", note: "Almost always positioned at the very end of sentences", semantic: "Addition", keyword: "party" },
+            { num: 4, level: "A1", english: "First / Firstly", meaning: "Before anything else in order of time or importance", exEnglish: "First, we need to define the project goals.", note: "Perfect for starting instructions or sequential lists", semantic: "Sequence", keyword: "business" },
+            { num: 5, level: "A1", english: "Second / Secondly", meaning: "In the second place of sequence", exEnglish: "Secondly, we must assign the tasks.", note: "Follows 'first' or 'firstly' sequentially", semantic: "Sequence", keyword: "tasks" },
+            { num: 6, level: "A1", english: "Third / Thirdly", meaning: "In the third place of sequence", exEnglish: "Third, we will set a deadline.", note: "Used in formal listings to maintain order", semantic: "Sequence", keyword: "calendar" },
+            { num: 7, level: "A1", english: "Next", meaning: "Immediately following; afterwards", exEnglish: "Beat the eggs, next add the flour.", note: "Often used in recipes and instructions", semantic: "Sequence", keyword: "cooking" },
+            { num: 8, level: "A1", english: "Then", meaning: "Next in time, order, or sequence", exEnglish: "I will finish my homework, then I will watch a movie.", note: "Very common in spoken, narrative English", semantic: "Sequence", keyword: "movie" },
+            { num: 9, level: "A1", english: "After that", meaning: "Following the previous stated event", exEnglish: "We went to the museum, after that we had dinner.", note: "Useful to keep chronological speech flowing", semantic: "Sequence", keyword: "museum" },
+            { num: 10, level: "A1", english: "Finally", meaning: "At the end of a series; lastly", exEnglish: "Finally, we reached our destination.", note: "Brings sequence lists to a natural close", semantic: "Sequence", keyword: "travel" },
+            { num: 11, level: "A1", english: "But", meaning: "Introduces a statement contrasting with previous ideas", exEnglish: "I wanted to go, but it was too late.", note: "Basic contrasting conjunction", semantic: "Contrast", keyword: "clock" },
+            { num: 12, level: "A1", english: "Because", meaning: "For the reason that; since", exEnglish: "I stayed home because I was sick.", note: "Explains cause directly", semantic: "Causality", keyword: "health" },
+            { num: 13, level: "A1", english: "Because of", meaning: "As a result of; caused by", exEnglish: "The flight was delayed because of the fog.", note: "Precedes a noun rather than a full clause", semantic: "Causality", keyword: "airport" },
+            { num: 14, level: "A1", english: "So", meaning: "Therefore; for that reason", exEnglish: "It was late, so I went to bed.", note: "Connects a cause directly to an effect", semantic: "Causality", keyword: "bedroom" },
+            { num: 15, level: "A1", english: "For example", meaning: "Used to introduce an illustration or case", exEnglish: "You should eat more vegetables, for example, spinach.", note: "Standard phrase to clarify statements", semantic: "Illustration", keyword: "vegetables" },
+            { num: 16, level: "A1", english: "Such as", meaning: "Of a kind that; like; for instance", exEnglish: "High-calorie foods such as cakes should be avoided.", note: "Introduces a series of specific items", semantic: "Illustration", keyword: "cake" },
+            { num: 17, level: "A1", english: "Like", meaning: "Similar to; for example", exEnglish: "I prefer warm colors like yellow and orange.", note: "Very conversational option", semantic: "Illustration", keyword: "painting" },
+            { num: 18, level: "A1", english: "If", meaning: "Introduces a conditional clause", exEnglish: "If you study, you will pass.", note: "Foundation of conditional structures", semantic: "Condition", keyword: "study" },
+            { num: 19, level: "A1", english: "To begin with", meaning: "At the beginning; first of all", exEnglish: "To begin with, let me introduce our guest.", note: "Sets up a strong starting point in essays", semantic: "Sequence", keyword: "meeting" },
+            { num: 20, level: "A1", english: "In case", meaning: "As a precaution against a future event", exEnglish: "Take an umbrella in case it rains.", note: "Indicates readiness for potential outcomes", semantic: "Condition", keyword: "rain" },
+
+            // ================== LEVEL A2 ==================
+            { num: 21, level: "A2", english: "In addition", meaning: "As an extra detail; furthermore", exEnglish: "In addition, we need to consider the cost.", note: "Expands arguments cleanly at sentence starts", semantic: "Addition", keyword: "finance" },
+            { num: 22, level: "A2", english: "Besides", meaning: "In addition to; other than; also", exEnglish: "I'm too tired to go out; besides, it's raining.", note: "Adds a powerful secondary reason", semantic: "Addition", keyword: "rain" },
+            { num: 23, level: "A2", english: "As well as", meaning: "In addition to; and also", exEnglish: "He is talented as well as humble.", note: "Connects parallel attributes gracefully", semantic: "Addition", keyword: "award" },
+            { num: 24, level: "A2", english: "However", meaning: "Despite this; on the other hand; but", exEnglish: "He studied hard; however, he failed the test.", note: "Very common in formal and written English", semantic: "Contrast", keyword: "exam" },
+            { num: 25, level: "A2", english: "Although", meaning: "In spite of the fact that; even though", exEnglish: "Although it was cold, we went for a walk.", note: "Introduces concession clauses", semantic: "Contrast", keyword: "winter" },
+            { num: 26, level: "A2", english: "Though", meaning: "Despite the fact that; although", exEnglish: "It was expensive. I bought it, though.", note: "Frequently placed at the end in casual speech", semantic: "Contrast", keyword: "shopping" },
+            { num: 27, level: "A2", english: "Instead of", meaning: "In place of; as an alternative to", exEnglish: "We walked instead of taking the bus.", note: "Followed by a noun or gerund phrase", semantic: "Contrast", keyword: "walking" },
+            { num: 28, level: "A2", english: "Instead", meaning: "As an alternative choice", exEnglish: "There was no coffee, so I drank tea instead.", note: "Often placed at sentence endings", semantic: "Contrast", keyword: "tea" },
+            { num: 29, level: "A2", english: "Still", meaning: "Nevertheless; in spite of that", exEnglish: "I know you are tired, but we still have to finish this.", note: "Signals persistence of conditions", semantic: "Contrast", keyword: "tired" },
+            { num: 30, level: "A2", english: "Since", meaning: "Because; as; seeing that", exEnglish: "Since you are here, you can help us.", note: "Introduces logical reasons", semantic: "Causality", keyword: "helping" },
+            { num: 31, level: "A2", english: "As", meaning: "Because; since; while", exEnglish: "As it was getting dark, we decided to head back.", note: "Can express both time and cause", semantic: "Causality", keyword: "sunset" },
+            { num: 32, level: "A2", english: "Due to", meaning: "Caused by; attributable to", exEnglish: "The cancellation was due to technical problems.", note: "Often used after forms of 'to be'", semantic: "Causality", keyword: "computer" },
+            { num: 33, level: "A2", english: "In order to", meaning: "With the purpose of; so as to", exEnglish: "She studied hard in order to pass the exam.", note: "Followed directly by an infinitive verb", semantic: "Causality", keyword: "student" },
+            { num: 34, level: "A2", english: "Especially", meaning: "Particularly; exceptionally", exEnglish: "I love Italian food, especially lasagna.", note: "Used to highlight key specifics", semantic: "Emphasis", keyword: "pasta" },
+            { num: 35, level: "A2", english: "Last but not least", meaning: "Last sequentially but just as important", exEnglish: "Last but not least, I want to thank my family.", note: "Great way to end personal listings", semantic: "Sequence", keyword: "family" },
+            { num: 36, level: "A2", english: "Briefly", meaning: "In a few words; concisely", exEnglish: "Briefly, the meeting was about budget cuts.", note: "Saves time during spoken summaries", semantic: "Sequence", keyword: "briefcase" },
+            { num: 37, level: "A2", english: "Clearly", meaning: "Without doubt; obviously; transparently", exEnglish: "Clearly, there has been a misunderstanding.", note: "Emphasizes logical truth directly", semantic: "Emphasis", keyword: "confused" },
+            { num: 38, level: "A2", english: "Obviously", meaning: "In a way that is easily seen or understood", exEnglish: "Obviously, we need to fix this error immediately.", note: "States highly apparent facts confidently", semantic: "Emphasis", keyword: "error" },
+            { num: 39, level: "A2", english: "As long as", meaning: "On condition that; provided that", exEnglish: "You will be safe as long as you stay here.", note: "Creates conditional security parameters", semantic: "Condition", keyword: "shelter" },
+            { num: 40, level: "A2", english: "Even if", meaning: "Whether or not; introducing extreme conditions", exEnglish: "Even if they offer me the job, I won't accept it.", note: "Shows absolute determination", semantic: "Condition", keyword: "office" },
+
+            // ================== LEVEL B1 ==================
+            { num: 41, level: "B1", english: "Furthermore", meaning: "In addition; moreover; besides", exEnglish: "The research is accurate; furthermore, it is highly relevant.", note: "Excellent for formal academic and business writing", semantic: "Addition", keyword: "laboratory" },
+            { num: 42, level: "B1", english: "Moreover", meaning: "As a further matter; besides; also", exEnglish: "The house is beautiful. Moreover, the price is very low.", note: "Introduces a stronger, persuasive point", semantic: "Addition", keyword: "house" },
+            { num: 43, level: "B1", english: "Additionally", meaning: "Also; on top of that", exEnglish: "Additionally, new security measures will be implemented.", note: "Used extensively in academic listings", semantic: "Addition", keyword: "security" },
+            { num: 44, level: "B1", english: "Meanwhile", meaning: "In the intervening period; at the same time", exEnglish: "She was cooking; meanwhile, he was setting the table.", note: "Connects concurrent physical events", semantic: "Sequence", keyword: "cooking" },
+            { num: 45, level: "B1", english: "At the same time", meaning: "Simultaneously; in spite of that", exEnglish: "You cannot study and watch TV at the same time.", note: "Highlights synchronization or irony", semantic: "Sequence", keyword: "television" },
+            { num: 46, level: "B1", english: "Even though", meaning: "Despite the fact that; although", exEnglish: "I love this city, even though it rains a lot.", note: "Stronger concession tone than basic 'although'", semantic: "Contrast", keyword: "city" },
+            { num: 47, level: "B1", english: "Despite", meaning: "In spite of; regardless of", exEnglish: "Despite the rain, the event was a success.", note: "Must be followed directly by a noun/gerund", semantic: "Contrast", keyword: "concert" },
+            { num: 48, level: "B1", english: "In spite of", meaning: "In contrast to; regardless of", exEnglish: "We arrived on time in spite of the heavy traffic.", note: "Synonym of 'despite' but composed of three words", semantic: "Contrast", keyword: "traffic" },
+            { num: 49, level: "B1", english: "On the other hand", meaning: "Used to present contrasting facts or views", exEnglish: "Smartphones are useful; on the other hand, they can be addictive.", note: "Commenly paired with 'on one hand'", semantic: "Contrast", keyword: "smartphone" },
+            { num: 50, level: "B1", english: "While", meaning: "Although; during the time that", exEnglish: "While I understand your point, I disagree with your conclusion.", note: "Compares opposing items at sentence starts", semantic: "Contrast", keyword: "debate" },
+            { num: 51, level: "B1", english: "Yet", meaning: "But at the same time; nevertheless; still", exEnglish: "It is a simple play, yet it is very powerful.", note: "Adds elegant, sudden contrast", semantic: "Contrast", keyword: "theater" },
+            { num: 52, level: "B1", english: "Otherwise", meaning: "In other respects; if not; else", exEnglish: "Put on a coat, otherwise you will catch a cold.", note: "Warns of adverse consequences", semantic: "Condition", keyword: "coat" },
+            { num: 53, level: "B1", english: "Unlike", meaning: "In contrast to; different from", exEnglish: "Unlike his brother, he is very quiet.", note: "Compares different traits directly", semantic: "Contrast", keyword: "brothers" },
+            { num: 54, level: "B1", english: "In contrast", meaning: "To show an distinct difference", exEnglish: "The old system was slow. In contrast, the new one is instant.", note: "Pivots quickly between comparative sentences", semantic: "Contrast", keyword: "speed" },
+            { num: 55, level: "B1", english: "Therefore", meaning: "As a result of; consequently", exEnglish: "I think, therefore I am.", note: "Classic logic transitions in essays", semantic: "Causality", keyword: "philosophy" },
+            { num: 56, level: "B1", english: "As a result", meaning: "Because of this; consequently", exEnglish: "As a result of his hard work, he got promoted.", note: "Refers back to a preceding cause", semantic: "Causality", keyword: "promotion" },
+            { num: 57, level: "B1", english: "For this reason", meaning: "Owing to this argument", exEnglish: "For this reason, we cannot accept your application.", note: "Establishes transparent causality", semantic: "Causality", keyword: "letter" },
+            { num: 58, level: "B1", english: "So that", meaning: "In order that; so as to", exEnglish: "I gave her the keys so that she could get in.", note: "Precedes a purpose clause containing a modal", semantic: "Causality", keyword: "keys" },
+            { num: 59, level: "B1", english: "In conclusion", meaning: "To sum up; lastly; as a final statement", exEnglish: "In conclusion, more research is needed on this topic.", note: "Best phrase to begin final paragraphs", semantic: "Sequence", keyword: "research" },
+            { num: 60, level: "B1", english: "To sum up", meaning: "To summarize briefly", exEnglish: "To sum up, the plan was a complete success.", note: "Ideal for summarizing main themes", semantic: "Sequence", keyword: "success" },
+
+            // ================== LEVEL B2 ==================
+            { num: 61, level: "B2", english: "Not only... but also", meaning: "Introduces both of two related ideas with emphasis", exEnglish: "She is not only smart but also very kind.", note: "Requires subject-verb inversion if starting sentences", semantic: "Emphasis", keyword: "kindness" },
+            { num: 62, level: "B2", english: "In the first place", meaning: "As the first matter; from the beginning", exEnglish: "In the first place, you shouldn't have lied.", note: "Used in persuasive arguments", semantic: "Sequence", keyword: "lie" },
+            { num: 63, level: "B2", english: "Eventually", meaning: "In the end; ultimately", exEnglish: "If you practice every day, you will eventually succeed.", note: "Highlights outcomes after a long duration", semantic: "Sequence", keyword: "practice" },
+            { num: 64, level: "B2", english: "Whereas", meaning: "While on the contrary; in comparison with", exEnglish: "He prefers tea, whereas she prefers coffee.", note: "Very elegant comparative conjunction", semantic: "Contrast", keyword: "coffee" },
+            { num: 65, level: "B2", english: "Nevertheles", meaning: "In spite of that; however; nonetheless", exEnglish: "The project is risky; nevertheless, we must try.", note: "Formal contrasting element at sentence breaks", semantic: "Contrast", keyword: "climbing" },
+            { num: 66, level: "B2", english: "Nonetheless", meaning: "However; in spite of that", exEnglish: "The match was tough; nonetheless, we won.", note: "Used to persist despite adverse facts", semantic: "Contrast", keyword: "winner" },
+            { num: 67, level: "B2", english: "On the contrary", meaning: "The opposite is true", exEnglish: "I'm not angry; on the contrary, I am glad you told me.", note: "Corrects false assumptions directly", semantic: "Contrast", keyword: "smiling" },
+            { num: 68, level: "B2", english: "Alternatively", meaning: "As another possibility; else", exEnglish: "You can email us or, alternatively, call our office.", note: "Introduces separate courses of action", semantic: "Condition", keyword: "telephone" },
+            { num: 69, level: "B2", english: "Even so", meaning: "Nevertheless; despite that", exEnglish: "The road was dangerous. Even so, they continued.", note: "Bridges two independent sentences together", semantic: "Contrast", keyword: "road" },
+            { num: 70, level: "B2", english: "Regardless of", meaning: "Without paying attention to; despite", exEnglish: "We will go hiking regardless of the weather.", note: "Shows indifference to possible outcomes", semantic: "Contrast", keyword: "hiking" },
+            { num: 71, level: "B2", english: "Thus", meaning: "As a result; in this way", exEnglish: "He lowered prices, thus increasing sales.", note: "Followed often by an -ing verb form", semantic: "Causality", keyword: "sales" },
+            { num: 72, level: "B2", english: "Consequently", meaning: "As a consequence; therefore", exEnglish: "He didn't study; consequently, he failed the course.", note: "Demonstrates inevitable results", semantic: "Causality", keyword: "fail" },
+            { num: 73, level: "B2", english: "So as to", meaning: "With the purpose of doing", exEnglish: "We left early so as to avoid the traffic.", note: "Shorter alternative to 'in order to'", semantic: "Causality", keyword: "early" },
+            { num: 74, level: "B2", english: "All in all", meaning: "Considering everything; on the whole", exEnglish: "All in all, it was a wonderful experience.", note: "Useful to conclude overall impressions", semantic: "Sequence", keyword: "happy" },
+            { num: 75, level: "B2", english: "On the whole", meaning: "In general; generally speaking", exEnglish: "On the whole, the community supports the new park.", note: "Avoids generalizing absolute statements", semantic: "Sequence", keyword: "park" },
+            { num: 76, level: "B2", english: "Indeed", meaning: "In truth; undeniably; truly", exEnglish: "Thank you very much, it was indeed a pleasure.", note: "Confirms agreement or emphasis", semantic: "Emphasis", keyword: "handshake" },
+            { num: 77, level: "B2", english: "As a matter of fact", meaning: "Actually; in truth", exEnglish: "As a matter of fact, I was just about to call you.", note: "Great way to introduce a surprise detail", semantic: "Emphasis", keyword: "mobile" },
+            { num: 78, level: "B2", english: "Specifically", meaning: "In a detailed and precise manner", exEnglish: "The law specifically forbids this action.", note: "Avoids any generic ambiguity", semantic: "Emphasis", keyword: "gavel" },
+            { num: 79, level: "B2", english: "Provided that", meaning: "On condition that; if", exEnglish: "You can borrow the car provided that you drive carefully.", note: "Creates clear, binding prerequisites", semantic: "Condition", keyword: "driving" },
+            { num: 80, level: "B2", english: "Whether... or", meaning: "Expressing alternatives or choices", exEnglish: "We must decide whether to stay or leave.", note: "Establishes a dual-route scenario", semantic: "Condition", keyword: "decision" },
+
+            // ================== LEVEL C1 ==================
+            { num: 81, level: "C1", english: "Subsequently", meaning: "Later; afterwards; at a later stage", exEnglish: "The proposal was approved; subsequently, the budget was released.", note: "Highly precise temporal tracking connector", semantic: "Sequence", keyword: "budget" },
+            { num: 82, level: "C1", english: "Simultaneously", meaning: "Happening at the exact same instant", exEnglish: "The two events occurred simultaneously.", note: "Stresses accurate real-time overlap", semantic: "Sequence", keyword: "clock" },
+            { num: 83, level: "C1", english: "Conversely", meaning: "In an opposite way; on the other hand", exEnglish: "Northern Europe has cold weather; conversely, the south is warm.", note: "Swaps perspective logically for balance", semantic: "Contrast", keyword: "sunny" },
+            { num: 84, level: "C1", english: "Albeit", meaning: "Although; even though; notwithstanding", exEnglish: "He agreed to help, albeit reluctantly.", note: "Saves space by cutting concessive clauses", semantic: "Contrast", keyword: "help" },
+            { num: 85, level: "C1", english: "Owing to", meaning: "Because of; on account of", exEnglish: "Owing to lack of funding, the project was suspended.", note: "Refined business equivalent to 'because of'", semantic: "Causality", keyword: "money" },
+            { num: 86, level: "C1", english: "Hence", meaning: "For this reason; from this source", exEnglish: "The company is growing, hence the need for new employees.", note: "Commonly used directly with nouns", semantic: "Causality", keyword: "growing" },
+            { num: 87, level: "C1", english: "Ultimately", meaning: "In the end; basically; fundamentally", exEnglish: "Ultimately, you are responsible for your own choices.", note: "Refers to final core truths", semantic: "Sequence", keyword: "keys" },
+            { num: 88, level: "C1", english: "Namely", meaning: "That is to say; specifically; to state by name", exEnglish: "We have three main values, namely honesty, respect, and trust.", note: "Directly lists what was promised prior", semantic: "Illustration", keyword: "trust" },
+            { num: 89, level: "C1", english: "That is to say", meaning: "In other words; clarifying a point", exEnglish: "She is extremely busy; that is to say, she cannot meet you today.", note: "Allows immediate restatement of a complex concept", semantic: "Illustration", keyword: "calendar" },
+            { num: 90, level: "C1", english: "Assuming that", meaning: "Supposing that; on the premise that", exEnglish: "Assuming that you are right, what should we do next?", note: "Constructs hypothetical logic lines", semantic: "Condition", keyword: "idea" },
+            { num: 91, level: "C1", english: "On condition that", meaning: "Only if; with the agreement that", exEnglish: "He agreed to help on condition that we kept it a secret.", note: "Ensures legal or firm compliance", semantic: "Condition", keyword: "secret" },
+            { num: 92, level: "C1", english: "In short", meaning: "To put it briefly; in summary", exEnglish: "In short, we must change our strategy.", note: "Gives high impact to final decisions", semantic: "Sequence", keyword: "chess" },
+            { num: 93, level: "C1", english: "Overall", meaning: "Taking everything into consideration; in general", exEnglish: "Overall, the results were very positive.", note: "Summarizes general trends in reports", semantic: "Sequence", keyword: "growth" },
+            { num: 94, level: "C1", english: "In brief", meaning: "Briefly; in a condensed format", exEnglish: "In brief, the product is ready for launch.", note: "Synthesizes multi-paragraph ideas", semantic: "Sequence", keyword: "launch" },
+            { num: 95, level: "C1", english: "For instance", meaning: "For example; as a illustration", exEnglish: "Some animals, for instance, pandas, are endangered.", note: "Interchangeable with 'for example' in essays", semantic: "Illustration", keyword: "panda" },
+            { num: 96, level: "C1", english: "In other words", meaning: "Expressed differently for simplification", exEnglish: "He didn't arrive; in other words, he stood us up.", note: "Re-frames dense points to ensure understanding", semantic: "Illustration", keyword: "waiting" },
+            { num: 97, level: "C1", english: "Particularly", meaning: "Especially; more than others", exEnglish: "This topic is particularly interesting.", note: "Draws sharp attention to one facet", semantic: "Emphasis", keyword: "interesting" },
+            { num: 98, level: "C1", english: "Unless", meaning: "Except on the condition that; if not", exEnglish: "We will go to the beach unless it rains.", note: "Equivalent to 'if ... not'", semantic: "Condition", keyword: "beach" },
+            { num: 99, level: "C1", english: "Supposing", meaning: "If; what if; assuming that", exEnglish: "Supposing we lose, what is the backup plan?", note: "Ideal for stimulating critical brainstorming", semantic: "Condition", keyword: "map" },
+            { num: 100, level: "C1", english: "In fact", meaning: "Actually; in reality; specifically", exEnglish: "It's cold outside; in fact, it's freezing.", note: "Strengthens a statement with extra detail", semantic: "Emphasis", keyword: "ice" }
+        ];
+
+        let selectedLevel = 'all';
+        let searchQuery = '';
+        let showFavoritesOnly = false;
+        let favorites = JSON.parse(localStorage.getItem('connector_favs_en_only')) || [];
+
+        // Variables de configuración de accesibilidad inclusiva
+        let accTTS = false;
+        let accDyslexic = false;
+        let accContrast = false;
+
+        // Anunciador dinámico para accesibilidad táctil y visual
+        function announceState(announcement, skipAudio = false) {
+            const announcer = document.getElementById('game-live-announcer');
+            if (announcer) {
+                announcer.innerText = announcement;
+            }
+            if (accTTS && !skipAudio) {
+                speakSpeech(announcement);
+            }
+        }
+
+        function toggleAccTTS() {
+            accTTS = document.getElementById('acc-tts').checked;
+            if (accTTS) {
+                announceState("Voice guidance activated. Interactive speech synthesis is ready.");
+            }
+        }
+
+        function toggleAccDyslexic() {
+            accDyslexic = document.getElementById('acc-dyslexic').checked;
+            if (accDyslexic) {
+                document.body.classList.add('dyslexic-mode');
+                announceState("Readability font activated. Spacing and text styles have been adjusted.");
+            } else {
+                document.body.classList.remove('dyslexic-mode');
+                announceState("Standard typeface restored.");
+            }
+        }
+
+        function toggleAccContrast() {
+            accContrast = document.getElementById('acc-contrast').checked;
+            if (accContrast) {
+                document.body.classList.add('high-contrast-mode');
+                announceState("High contrast mode enabled.");
+            } else {
+                document.body.classList.remove('high-contrast-mode');
+                announceState("Normal contrast restored.");
+            }
+        }
+
+        // Estados globales de Flashcards
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+
+        // Estados globales de Quiz
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let selectedAnswer = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateFavoritesCount();
+            renderTable();
+            updateFlashcard();
+        });
+
+        // Motor de Síntesis de Sonido (Web Audio API) sin dependencias de red externas
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playQuizSound(isCorrect) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                
+                if (isCorrect) {
+                    // Tono de Éxito: Arpegio mayor rápido y alegre
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gainNode = ctx.createGain();
+
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(523.25, now); // C5
+                    osc1.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(783.99, now + 0.16); // G5
+
+                    gainNode.gain.setValueAtTime(0.15, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+
+                    osc1.connect(gainNode);
+                    osc2.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+
+                    osc1.start(now);
+                    osc1.stop(now + 0.4);
+                    osc2.start(now + 0.16);
+                    osc2.stop(now + 0.4);
+                } else {
+                    // Tono de Error: Sonido de zumbido descendente
+                    const osc = ctx.createOscillator();
+                    const gainNode = ctx.createGain();
+
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.35);
+
+                    gainNode.gain.setValueAtTime(0.2, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+
+                    // Filtro de paso bajo para suavizar el zumbido
+                    const filter = ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(400, now);
+
+                    osc.connect(filter);
+                    filter.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                }
+            } catch (error) {
+                console.warn("Web Audio API not yet fully initialized or allowed in browser viewport sandbox.", error);
+            }
+        }
+
+        function toggleFavorite(num) {
+            const index = favorites.indexOf(num);
+            if (index > -1) {
+                favorites.splice(index, 1);
+                showToast("Removed from favorites");
+            } else {
+                favorites.push(num);
+                showToast("Added to favorites! ⭐");
+            }
+            localStorage.setItem('connector_favs_en_only', JSON.stringify(favorites));
+            updateFavoritesCount();
+            applyFilters();
+            
+            if (rawConnectors[currentCardIndex].num === num) {
+                updateCardFavStyle();
+            }
+        }
+
+        function updateFavoritesCount() {
+            document.getElementById('fav-count').innerText = favorites.length;
+        }
+
+        // Obtener colores basados en nivel CEFR
+        function getLevelBadgeClass(lvl) {
+            switch(lvl) {
+                case "A1": return "bg-emerald-50 text-emerald-700 border-emerald-100";
+                case "A2": return "bg-teal-50 text-teal-700 border-teal-100";
+                case "B1": return "bg-sky-50 text-sky-700 border-sky-100";
+                case "B2": return "bg-amber-50 text-amber-700 border-amber-100";
+                case "C1": return "bg-rose-50 text-rose-700 border-rose-100";
+                default: return "bg-slate-50 text-slate-700 border-slate-100";
+            }
+        }
+
+        // Renderizar tabla y tarjetas del buscador
+        function renderTable() {
+            const tableBody = document.getElementById('table-body');
+            const mobileContainer = document.getElementById('cards-container-mobile');
+            
+            tableBody.innerHTML = '';
+            mobileContainer.innerHTML = '';
+
+            const filtered = rawConnectors.filter(item => {
+                const matchesLevel = selectedLevel === 'all' || item.level === selectedLevel;
+                const matchesFavorites = !showFavoritesOnly || favorites.includes(item.num);
+                const query = searchQuery.toLowerCase();
+                const matchesSearch = item.english.toLowerCase().includes(query) || 
+                                      item.meaning.toLowerCase().includes(query) || 
+                                      item.exEnglish.toLowerCase().includes(query);
+                
+                return matchesLevel && matchesFavorites && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                document.getElementById('no-results').classList.remove('hidden');
+            } else {
+                document.getElementById('no-results').classList.add('hidden');
+            }
+
+            filtered.forEach(item => {
+                const isFav = favorites.includes(item.num);
+                const favIcon = isFav ? 
+                    `<svg class="w-5 h-5 text-amber-500 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>` : 
+                    `<svg class="w-5 h-5 text-slate-300 group-hover:text-amber-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>`;
+
+                // Renderizado fila escritorio
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/80 transition-colors group";
+                tr.innerHTML = `
+                    <td class="py-4 px-6 text-center text-slate-400 font-bold text-xs">${item.num}</td>
+                    <td class="py-4 px-6">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${getLevelBadgeClass(item.level)}">
+                            ${item.level} Level
+                        </span>
+                    </td>
+                    <td class="py-4 px-6 font-bold text-slate-900 text-base flex items-center gap-1.5">
+                        ${item.english}
+                        <button onclick="speakSpeech('${item.english.replace("...", "")}')" class="text-slate-400 hover:text-indigo-600 transition-colors p-1" title="Pronounce connector">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                        </button>
+                    </td>
+                    <td class="py-4 px-6 font-semibold text-slate-700">${item.meaning}</td>
+                    <td class="py-4 px-6 space-y-1">
+                        <div class="text-xs text-slate-600 leading-relaxed">
+                            <span class="font-bold text-indigo-600">Ex:</span> <span class="italic font-semibold">"${item.exEnglish}"</span>
+                            <button onclick="speakSpeech('${item.exEnglish.replace(/'/g, "\\'")}')" class="text-slate-300 hover:text-indigo-500 inline-block align-middle ml-1" title="Pronounce sentence">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            </button>
+                        </div>
+                        ${item.note ? `<div class="inline-block bg-slate-100 text-slate-500 text-[10px] px-2 py-0.5 rounded font-semibold mt-1">Usage Note: ${item.note}</div>` : ''}
+                    </td>
+                    <td class="py-4 px-6">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="toggleFavorite(${item.num})" class="p-1.5 rounded-lg border border-slate-100 hover:bg-slate-100 transition-colors" title="Favorite">
+                                ${favIcon}
+                            </button>
+                            <button onclick="copyToClipboard('${item.english}')" class="p-1.5 rounded-lg border border-slate-100 hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors" title="Copy text">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+
+                // Renderizado tarjeta móvil
+                const mobileCard = document.createElement('div');
+                mobileCard.className = "bg-white border border-slate-100 rounded-xl p-4 space-y-3 shadow-sm";
+                mobileCard.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold text-xs">#${item.num}</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getLevelBadgeClass(item.level)}">
+                                ${item.level}
+                            </span>
+                            <button onclick="toggleFavorite(${item.num})" class="p-1.5 text-slate-300 hover:text-amber-500 transition-colors">
+                                ${favIcon}
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1">
+                            <h4 class="text-lg font-bold text-slate-900">${item.english}</h4>
+                            <button onclick="speakSpeech('${item.english}')" class="text-slate-400 p-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 font-bold mt-1">${item.meaning}</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-lg p-2.5 text-xs">
+                        <p class="text-slate-700 italic"><span class="font-bold text-indigo-600">Ex:</span> "${item.exEnglish}"</p>
+                    </div>
+                    ${item.note ? `<div class="text-[10px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded font-semibold inline-block">Usage Note: ${item.note}</div>` : ''}
+                `;
+                mobileContainer.appendChild(mobileCard);
+            });
+        }
+
+        // Aplicación del sistema de búsqueda/filtros
+        function applyFilters() {
+            renderTable();
+
+            const chips = document.getElementById('filter-chips');
+            const chipLevel = document.getElementById('chip-level');
+            const chipFav = document.getElementById('chip-fav');
+
+            if (selectedLevel !== 'all' || showFavoritesOnly) {
+                chips.classList.remove('hidden');
+                
+                if (selectedLevel !== 'all') {
+                    chipLevel.innerHTML = `CEFR Level: ${selectedLevel} <button onclick="filterByLevel('all')" class="hover:text-indigo-900 font-bold">&times;</button>`;
+                    chipLevel.classList.remove('hidden');
+                } else {
+                    chipLevel.classList.add('hidden');
+                }
+
+                if (showFavoritesOnly) {
+                    chipFav.classList.remove('hidden');
+                } else {
+                    chipFav.classList.add('hidden');
+                }
+            } else {
+                chips.classList.add('hidden');
+            }
+        }
+
+        function filterByLevel(lvl) {
+            selectedLevel = lvl;
+            
+            document.querySelectorAll('.level-card').forEach(card => {
+                card.classList.remove('bg-indigo-50', 'border-indigo-500');
+                card.classList.add('bg-white', 'border-slate-100');
+            });
+
+            let cardId = 'card-all';
+            if (lvl === 'A1') cardId = 'card-a1';
+            else if (lvl === 'A2') cardId = 'card-a2';
+            else if (lvl === 'B1') cardId = 'card-b1';
+            else if (lvl === 'B2') cardId = 'card-b2';
+            else if (lvl === 'C1') cardId = 'card-c1';
+
+            const activeCard = document.getElementById(cardId);
+            activeCard.classList.remove('bg-white', 'border-slate-100');
+            activeCard.classList.add('bg-indigo-50', 'border-indigo-500');
+
+            applyFilters();
+        }
+
+        function toggleFavoritesFilter() {
+            showFavoritesOnly = !showFavoritesOnly;
+            const btn = document.getElementById('btn-favs');
+            const icon = document.getElementById('icon-fav-filter');
+
+            if (showFavoritesOnly) {
+                btn.classList.remove('text-slate-700', 'border-slate-200');
+                btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-800');
+                icon.classList.remove('text-slate-400');
+                icon.classList.add('text-amber-500', 'fill-current');
+            } else {
+                btn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-800');
+                btn.classList.add('text-slate-700', 'border-slate-200');
+                icon.classList.remove('text-amber-500', 'fill-current');
+                icon.classList.add('text-slate-400');
+            }
+            applyFilters();
+        }
+
+        // Control de pestañas de vistas
+        function switchView(viewName) {
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+                tab.classList.add('text-slate-600');
+            });
+
+            const activeTab = document.getElementById(`tab-${viewName}`);
+            activeTab.classList.remove('text-slate-600');
+            activeTab.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+
+            if (viewName === 'cards') {
+                updateFlashcard();
+            } else if (viewName === 'games') {
+                initGames();
+            }
+        }
+
+        // Método de reproducción TTS (Speech Synthesis)
+        function speakSpeech(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showToast("Voice synthesizer not supported on this browser.");
+            }
+        }
+
+        function speakText(event, type) {
+            event.stopPropagation();
+            const item = rawConnectors[currentCardIndex];
+            const textToSpeak = type === 'word' ? item.english : item.exEnglish;
+            speakSpeech(textToSpeak);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('opacity-0', 'translate-y-20');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-20');
+            }, 2500);
+        }
+
+        function copyToClipboard(text) {
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied: "${text}"!`);
+            } catch (err) {
+                console.error("Copy action failed", err);
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function exportToCSV() {
+            let csvContent = "\uFEFF"; 
+            csvContent += "Number;CEFR Level;Connector;Meaning;Example Sentence;Usage Note\r\n";
+
+            rawConnectors.forEach(item => {
+                const row = [
+                    item.num,
+                    item.level,
+                    item.english,
+                    item.meaning,
+                    item.exEnglish.replace(/"/g, '""'),
+                    item.note.replace(/"/g, '""')
+                ];
+                csvContent += row.map(val => `"${val}"`).join(";") + "\r\n";
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "100_English_Connectors_CEFR.csv");
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Generador dinámico de iconos vectoriales por categoría semántica
+        function getSemanticVector(semantic) {
+            switch(semantic) {
+                case "Addition":
+                    return `
+                    <svg class="w-full h-full text-emerald-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15M19.5 12a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z" />
+                    </svg>`;
+                case "Sequence":
+                    return `
+                    <svg class="w-full h-full text-sky-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+                    </svg>`;
+                case "Contrast":
+                    return `
+                    <svg class="w-full h-full text-amber-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-12L21 9m0 0l-4.5 4.5M21 9H7.5" />
+                    </svg>`;
+                case "Causality":
+                    return `
+                    <svg class="w-full h-full text-rose-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.3 12a3.3 3.3 0 11-6.6 0 3.3 3.3 0 016.6 0zm0 0l3.9 3.9m0 0l2.1-2.1m-2.1 2.1l-2.1 2.1" />
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>`;
+                case "Illustration":
+                    return `
+                    <svg class="w-full h-full text-indigo-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.9 2.9m-12.414-9.414a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM3.75 21h16.5M3 3h18v18H3V3z" />
+                    </svg>`;
+                case "Condition":
+                    return `
+                    <svg class="w-full h-full text-teal-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l8.904-4.43m-8.904-.666L18 9m-8.187 6.904l-3.523-3.523A1.5 1.5 0 016.3 10.2L9.8 13.7M18 9V3h-6m6 6h-6m6 0L9.813 15.904" />
+                    </svg>`;
+                case "Emphasis":
+                    return `
+                    <svg class="w-full h-full text-violet-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499c.151-.577 1.012-.577 1.164 0l1.314 5.011a1 1 0 00.95.69h5.275c.607 0 .859.78.37 1.17l-4.267 3.39a1 1 0 00-.364 1.118l1.314 5.012c.152.577-.512 1.063-1.002.707l-4.267-3.39a1 1 0 00-1.176 0l-4.267 3.39c-.49.356-1.154-.13-1.002-.707l1.314-5.012a1 1 0 00-.364-1.118L2.05 10.37c-.49-.39-.238-1.17.37-1.17h5.275a1 1 0 00.95-.69l1.314-5.012z" />
+                    </svg>`;
+                default:
+                    return `
+                    <svg class="w-full h-full text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                    </svg>`;
+            }
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (isCardFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        // Actualizar información mostrada en Flashcards
+        function updateFlashcard() {
+            const item = rawConnectors[currentCardIndex];
+            isCardFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+
+            document.getElementById('card-current-index').innerText = currentCardIndex + 1;
+            document.getElementById('card-total-count').innerText = rawConnectors.length;
+            
+            // Lado Frontal
+            document.getElementById('flashcard-front-category').innerText = `${item.level} Level`;
+            document.getElementById('flashcard-front-text-semantic').innerText = `${item.semantic} Linker`;
+            document.getElementById('flashcard-front-word').innerText = item.english;
+            document.getElementById('flashcard-front-num').innerText = `No. ${item.num}`;
+            
+            // Asignación de ilustración vectorial
+            const container = document.getElementById('flashcard-svg-container');
+            container.innerHTML = getSemanticVector(item.semantic);
+            document.getElementById('flashcard-img-caption').innerText = `${item.semantic} Mapping`;
+
+            // Lado Reverso
+            document.getElementById('flashcard-back-category').innerText = `${item.level} Level`;
+            document.getElementById('flashcard-back-translation').innerText = item.meaning;
+            document.getElementById('flashcard-back-ex-en').innerText = item.exEnglish;
+            document.getElementById('flashcard-back-num').innerText = `No. ${item.num}`;
+
+            // Cargar foto representativa usando loremflickr
+            const imgEl = document.getElementById('flashcard-back-image');
+            imgEl.classList.add('opacity-0');
+            imgEl.src = `https://loremflickr.com/400/220/${item.keyword || 'study'}?random=${item.num}`;
+            
+            // Imagen de respaldo de seguridad si loremflickr falla
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/400x220/4f46e5/ffffff?text=${encodeURIComponent(item.english)}`;
+            };
+
+            if (item.note) {
+                document.getElementById('flashcard-note-box').classList.remove('hidden');
+                document.getElementById('flashcard-back-note').innerText = item.note;
+            } else {
+                document.getElementById('flashcard-note-box').classList.add('hidden');
+            }
+
+            updateCardFavStyle();
+        }
+
+        function updateCardFavStyle() {
+            const item = rawConnectors[currentCardIndex];
+            const isFav = favorites.includes(item.num);
+            const btn = document.getElementById('card-fav-btn');
+            const icon = document.getElementById('card-fav-icon');
+
+            if (isFav) {
+                btn.className = "p-3 rounded-full border border-amber-300 text-amber-500 bg-amber-50 transition-colors";
+                icon.setAttribute('fill', 'currentColor');
+            } else {
+                btn.className = "p-3 rounded-full border border-slate-200 text-slate-400 hover:text-amber-500 hover:bg-amber-50 transition-colors";
+                icon.removeAttribute('fill');
+            }
+        }
+
+        function toggleCardFavorite() {
+            const currentItem = rawConnectors[currentCardIndex];
+            toggleFavorite(currentItem.num);
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % rawConnectors.length;
+            updateFlashcard();
+        }
+
+        // Navegación de Flashcards
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + rawConnectors.length) % rawConnectors.length;
+            updateFlashcard();
+        }
+
+        function startQuiz() {
+            getAudioContext(); // Forzar activación del AudioContext por interacción
+
+            const lvls = [];
+            if (document.getElementById('quiz-lvl-a1').checked) lvls.push("A1");
+            if (document.getElementById('quiz-lvl-a2').checked) lvls.push("A2");
+            if (document.getElementById('quiz-lvl-b1').checked) lvls.push("B1");
+            if (document.getElementById('quiz-lvl-b2').checked) lvls.push("B2");
+            if (document.getElementById('quiz-lvl-c1').checked) lvls.push("C1");
+
+            if (lvls.length === 0) {
+                showToast("Please choose at least one CEFR Level to start the quiz.");
+                return;
+            }
+
+            const pool = rawConnectors.filter(item => lvls.includes(item.level));
+            if (pool.length < 4) {
+                showToast("Insufficient database items matching current level criteria.");
+                return;
+            }
+
+            const shuffledPool = [...pool].sort(() => 0.5 - Math.random());
+            const quizSelection = shuffledPool.slice(0, 10);
+
+            quizQuestions = quizSelection.map(correctItem => {
+                const wrongCandidates = pool.filter(x => x.num !== correctItem.num);
+                const shuffledWrong = wrongCandidates.sort(() => 0.5 - Math.random()).slice(0, 3);
+                
+                const qType = Math.floor(Math.random() * 2);
+                const options = [correctItem, ...shuffledWrong].sort(() => 0.5 - Math.random());
+
+                return {
+                    correct: correctItem,
+                    type: qType,
+                    shuffledOptions: options
+                };
+            });
+
+            currentQuizIndex = 0;
+            quizScore = 0;
+            selectedAnswer = null;
+
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-play-screen').classList.remove('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQuizIndex];
+            selectedAnswer = null;
+
+            document.getElementById('quiz-next-container').classList.add('hidden');
+            document.getElementById('quiz-feedback-block').classList.add('hidden');
+            document.getElementById('quiz-current-q').innerText = currentQuizIndex + 1;
+            document.getElementById('quiz-score-live').innerText = quizScore;
+            
+            const progressPercent = ((currentQuizIndex + 1) / 10) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('quiz-q-level').innerText = `${q.correct.level} Level • ${q.correct.semantic} Transition`;
+
+            // Establecer ilustración vectorial del quiz
+            const quizSvgContainer = document.getElementById('quiz-svg-container');
+            quizSvgContainer.innerHTML = getSemanticVector(q.correct.semantic);
+
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+
+            if (q.type === 0) {
+                document.getElementById('quiz-q-text').innerText = `What is the correct meaning of "${q.correct.english}"?`;
+                
+                q.shuffledOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "quiz-option-btn w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition-all font-semibold text-sm flex items-center justify-between";
+                    btn.innerHTML = `<span>${opt.meaning}</span>`;
+                    btn.onclick = () => submitAnswer(opt.num, btn);
+                    container.appendChild(btn);
+                });
+            } else {
+                document.getElementById('quiz-q-text').innerText = `Which connector means: "${q.correct.meaning}"?`;
+                
+                q.shuffledOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "quiz-option-btn w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition-all font-semibold text-sm flex items-center justify-between";
+                    btn.innerHTML = `<span>${opt.english}</span>`;
+                    btn.onclick = () => submitAnswer(opt.num, btn);
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        function submitAnswer(chosenNum, buttonElement) {
+            if (selectedAnswer !== null) return;
+            
+            selectedAnswer = chosenNum;
+            const q = quizQuestions[currentQuizIndex];
+            const correctNum = q.correct.num;
+
+            // Deshabilitar botones de opción para evitar clics múltiples
+            document.querySelectorAll('.quiz-option-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-slate-300', 'hover:bg-slate-50');
+            });
+
+            const isCorrect = (chosenNum === correctNum);
+            
+            // Activar sonidos por código puro (Web Audio API)
+            playQuizSound(isCorrect);
+            
+            if (isCorrect) {
+                quizScore++;
+                buttonElement.classList.remove('border-slate-100');
+                buttonElement.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                buttonElement.innerHTML += `
+                    <span class="flex items-center text-emerald-600 gap-1 font-bold text-xs">
+                        Correct
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    </span>`;
+            } else {
+                buttonElement.classList.remove('border-slate-100');
+                buttonElement.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                buttonElement.innerHTML += `
+                    <span class="flex items-center text-rose-600 gap-1 font-bold text-xs">
+                        Incorrect
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </span>`;
+
+                // Resaltar respuesta correcta
+                document.querySelectorAll('.quiz-option-btn').forEach(btn => {
+                    const text = btn.innerText.trim();
+                    const isTargetCorrect = q.type === 0 ? (text === q.correct.meaning) : (text.startsWith(q.correct.english));
+                    if (isTargetCorrect) {
+                        btn.classList.add('border-emerald-200', 'bg-emerald-50/50', 'text-emerald-800');
+                    }
+                });
+            }
+
+            // Actualizar cuadro de retroalimentación
+            const feedbackBlock = document.getElementById('quiz-feedback-block');
+            const feedbackIcon = document.getElementById('quiz-feedback-icon');
+            const feedbackTitle = document.getElementById('quiz-feedback-title');
+            const feedbackText = document.getElementById('quiz-feedback-text');
+            const feedbackSentence = document.getElementById('quiz-feedback-sentence');
+
+            feedbackBlock.classList.remove('hidden');
+
+            if (isCorrect) {
+                feedbackBlock.className = "rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3 transition-all duration-300";
+                feedbackIcon.className = "p-2 rounded-lg mt-0.5 bg-emerald-100 text-emerald-700";
+                feedbackIcon.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>`;
+                feedbackTitle.innerText = "Excellent Choice! Well done.";
+            } else {
+                feedbackBlock.className = "rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-3 transition-all duration-300";
+                feedbackIcon.className = "p-2 rounded-lg mt-0.5 bg-rose-100 text-rose-700";
+                feedbackIcon.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>`;
+                feedbackTitle.innerText = "Learning Opportunity!";
+            }
+
+            let grammarDetail = `The connector <strong>"${q.correct.english}"</strong> acts as a semantic link for <strong>${q.correct.semantic}</strong>. Its core purpose is "${q.correct.meaning}". `;
+            if (q.correct.note) {
+                grammarDetail += `Always remember this essential guideline: <em>${q.correct.note}</em>.`;
+            } else {
+                grammarDetail += `It serves to structure arguments and maintain conversational flow effortlessly.`;
+            }
+
+            feedbackText.innerHTML = grammarDetail;
+            feedbackSentence.innerText = `"${q.correct.exEnglish}"`;
+
+            document.getElementById('quiz-score-live').innerText = quizScore;
+            document.getElementById('quiz-next-container').classList.remove('hidden');
+        }
+
+        function quizNextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex < 10) {
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-play-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            document.getElementById('quiz-final-score').innerText = `${quizScore}/10`;
+            document.getElementById('quiz-final-percentage').innerText = `${quizScore * 10}%`;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+        }
+
+        // CONTROL DE JUEGOS DE LA APP
+        function switchGameMode(mode) {
+            document.getElementById('game-match-panel').classList.add('hidden');
+            document.getElementById('game-bridge-panel').classList.add('hidden');
+            
+            document.getElementById(`game-${mode}-panel`).classList.remove('hidden');
+
+            document.getElementById('btn-mode-match').className = "px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200";
+            document.getElementById('btn-mode-bridge').className = "px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200";
+
+            if (mode === 'match') {
+                document.getElementById('btn-mode-match').className = "px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition-all duration-200";
+                startMatchGame();
+            } else {
+                document.getElementById('btn-mode-bridge').className = "px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-emerald-600 shadow-sm transition-all duration-200";
+                startBridgeGame();
+            }
+        }
+
+        function initGames() {
+            switchGameMode('match');
+        }
+
+        // --- LÓGICA DE MATCH-O-MATIC (ORDENAR / ASOCIAR CARTAS) ---
+        let matchDealtCards = [];
+        let matchFirstSelected = null;
+        let matchScoreVal = 0;
+        let matchStreakVal = 0;
+
+        function startMatchGame() {
+            matchFirstSelected = null;
+            matchDealtCards = [];
+            
+            // Ocultar caja de retroalimentación al iniciar nueva partida
+            document.getElementById('match-feedback-box').classList.add('hidden');
+            
+            const selectedLvls = [];
+            if (document.getElementById('match-lvl-a1').checked) selectedLvls.push("A1");
+            if (document.getElementById('match-lvl-a2').checked) selectedLvls.push("A2");
+            if (document.getElementById('match-lvl-b1').checked) selectedLvls.push("B1");
+            if (document.getElementById('match-lvl-b2').checked) selectedLvls.push("B2");
+            if (document.getElementById('match-lvl-c1').checked) selectedLvls.push("C1");
+
+            if (selectedLvls.length === 0) {
+                showToast("Please select at least one level to deal cards!");
+                return;
+            }
+
+            const candidates = rawConnectors.filter(item => selectedLvls.includes(item.level));
+            if (candidates.length < 4) {
+                showToast("Not enough items in selected levels!");
+                return;
+            }
+
+            // Seleccionar 4 conectores aleatorios de los niveles seleccionados
+            const shuffled = [...candidates].sort(() => 0.5 - Math.random());
+            const pool = shuffled.slice(0, 4);
+
+            // Generar pares de carta conector y carta significado
+            let cardElements = [];
+            pool.forEach(item => {
+                cardElements.push({
+                    id: `word-${item.num}`,
+                    num: item.num,
+                    text: item.english,
+                    type: "word"
+                });
+                cardElements.push({
+                    id: `def-${item.num}`,
+                    num: item.num,
+                    text: item.meaning,
+                    type: "def"
+                });
+            });
+
+            // Barajar elementos resultantes
+            matchDealtCards = cardElements.sort(() => 0.5 - Math.random());
+            renderMatchGrid();
+
+            announceState("Match-O-Matic round dealt! Eight card elements are visible. Match English connectors with their meanings.");
+        }
+
+        function renderMatchGrid() {
+            const grid = document.getElementById('match-grid');
+            grid.innerHTML = '';
+
+            matchDealtCards.forEach(card => {
+                const btn = document.createElement('button');
+                btn.id = card.id;
+                btn.className = "p-4 border-2 border-slate-200 bg-white hover:border-indigo-400 focus:ring-2 focus:ring-indigo-500 rounded-xl text-center flex items-center justify-center text-xs font-bold leading-relaxed h-24 transition-all shadow-sm break-words outline-none";
+                btn.innerText = card.text;
+                btn.setAttribute("aria-label", `${card.type === 'word' ? 'Connector word' : 'Definition'}: ${card.text}`);
+                btn.onclick = () => selectMatchCard(card, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectMatchCard(card, element) {
+            getAudioContext(); // Habilitar audio sintético del navegador
+
+            // Ignorar clics en cartas ya emparejadas con éxito (ocultas)
+            if (element.classList.contains('opacity-0')) return;
+
+            // Deseleccionar si el usuario hace clic por segunda vez en la misma carta
+            if (matchFirstSelected && matchFirstSelected.id === card.id) {
+                element.classList.remove('border-indigo-600', 'bg-indigo-50');
+                matchFirstSelected = null;
+                announceState("Deselected card.");
+                return;
+            }
+
+            if (!matchFirstSelected) {
+                // Registrar primera carta seleccionada de la pareja
+                matchFirstSelected = { card, element };
+                element.classList.add('border-indigo-600', 'bg-indigo-50');
+                announceState(`Selected ${card.type === 'word' ? 'word' : 'definition'}: ${card.text}. Now select a matching option.`);
+            } else {
+                // Procesar emparejamiento con la segunda carta elegida
+                const prev = matchFirstSelected;
+                matchFirstSelected = null;
+
+                // Evitar emparejar carta de conector con otra carta de conector, o significado con significado
+                if (prev.card.type === card.type) {
+                    prev.element.classList.remove('border-indigo-600', 'bg-indigo-50');
+                    element.classList.add('border-indigo-600', 'bg-indigo-50');
+                    matchFirstSelected = { card, element };
+                    announceState(`Changed selection to: ${card.text}.`);
+                    return;
+                }
+
+                // Obtener elementos de retroalimentación de Match-O-Matic
+                const feedbackBox = document.getElementById('match-feedback-box');
+                const feedbackText = document.getElementById('match-feedback-text');
+                const feedbackIcon = document.getElementById('match-feedback-icon');
+                const feedbackTitle = document.getElementById('match-feedback-title');
+
+                // Comprobar si el ID del conector coincide en ambas cartas seleccionadas
+                if (prev.card.num === card.num) {
+                    // ÉXITO DE EMPAREJAMIENTO (EMPAREJAMIENTO CORRECTO)
+                    playQuizSound(true);
+                    prev.element.className = "p-4 border-2 border-emerald-500 bg-emerald-50 rounded-xl text-center flex items-center justify-center text-xs font-bold h-24 text-emerald-800 scale-0 opacity-0 transition-all duration-500 shadow-sm";
+                    element.className = "p-4 border-2 border-emerald-500 bg-emerald-50 rounded-xl text-center flex items-center justify-center text-xs font-bold h-24 text-emerald-800 scale-0 opacity-0 transition-all duration-500 shadow-sm";
+                    
+                    matchStreakVal++;
+                    matchScoreVal += 100 * matchStreakVal;
+
+                    document.getElementById('match-score').innerText = matchScoreVal;
+                    document.getElementById('match-streak').innerText = `${matchStreakVal} 🔥`;
+
+                    // Mostrar retroalimentación educativa positiva
+                    const matchedConnector = rawConnectors.find(c => c.num === card.num);
+                    if (matchedConnector) {
+                        feedbackBox.classList.remove('hidden');
+                        feedbackBox.className = "p-4 rounded-xl border border-emerald-100 bg-emerald-50/50 text-xs text-emerald-950 space-y-2 transition-all";
+                        feedbackIcon.className = "bg-emerald-600 text-white rounded-full p-1 flex items-center justify-center w-5 h-5 text-[10px] font-bold";
+                        feedbackIcon.innerText = "✓";
+                        feedbackTitle.innerText = "Correct Match! Well Done";
+                        
+                        feedbackText.innerHTML = `Great match! <strong>"${matchedConnector.english}"</strong> is successfully paired with: <em>"${matchedConnector.meaning}"</em>.<br>
+                        <strong>Example Sentence:</strong> "${matchedConnector.exEnglish}"<br>
+                        ${matchedConnector.note ? `<strong>Grammar Tip:</strong> ${matchedConnector.note}` : 'Usage: This transitions and links ideas smoothly together.'}`;
+                        
+                        announceState(`Correct match! ${matchedConnector.english} means: ${matchedConnector.meaning}.`);
+                    }
+
+                    // Reiniciar ronda automáticamente si ya no quedan cartas activas en la mesa
+                    const activeCards = document.querySelectorAll('#match-grid button:not(.scale-0)');
+                    if (activeCards.length === 0) {
+                        setTimeout(() => {
+                            announceState("Round complete! Fantastic matching speed. Loading a brand new set.");
+                            showToast("All cards cleared! Dealing next round! 🎉");
+                            startMatchGame();
+                        }, 800);
+                    }
+                } else {
+                    // FALLO DE EMPAREJAMIENTO (EMPAREJAMIENTO INCORRECTO)
+                    playQuizSound(false);
+                    prev.element.classList.remove('border-indigo-600', 'bg-indigo-50');
+                    prev.element.classList.add('border-rose-500', 'bg-rose-50');
+                    element.classList.add('border-rose-500', 'bg-rose-50');
+
+                    matchStreakVal = 0;
+                    document.getElementById('match-streak').innerText = "0 🔥";
+
+                    // Mostrar retroalimentación de error educativa (Explicando ambos conectores)
+                    const firstConnector = rawConnectors.find(c => c.num === prev.card.num);
+                    const secondConnector = rawConnectors.find(c => c.num === card.num);
+
+                    if (firstConnector && secondConnector) {
+                        feedbackBox.classList.remove('hidden');
+                        feedbackBox.className = "p-4 rounded-xl border border-rose-100 bg-rose-50/50 text-xs text-rose-950 space-y-2 transition-all";
+                        feedbackIcon.className = "bg-rose-600 text-white rounded-full p-1 flex items-center justify-center w-5 h-5 text-[10px] font-bold";
+                        feedbackIcon.innerText = "✗";
+                        feedbackTitle.innerText = "Incorrect Match Try Again!";
+
+                        feedbackText.innerHTML = `Oops! You tried to pair <strong>"${prev.card.text}"</strong> with <strong>"${card.text}"</strong>. Here is a helpful study reference to review:<br>
+                        • <strong>"${firstConnector.english}"</strong> actually means: <em>"${firstConnector.meaning}"</em><br>
+                        • <strong>"${secondConnector.english}"</strong> actually means: <em>"${secondConnector.meaning}"</em>`;
+                    }
+
+                    announceState(`Incorrect pairing. "${prev.card.text}" does not match with "${card.text}". Selections cleared.`);
+
+                    // Retornar cartas a estado normal tras breve retraso visual
+                    setTimeout(() => {
+                        prev.element.classList.remove('border-rose-500', 'bg-rose-50');
+                        element.classList.remove('border-rose-500', 'bg-rose-50');
+                    }, 500);
+                }
+            }
+        }
+
+        // --- LÓGICA DE PUENTE DE CONECTORES (CONNECTOR BRIDGE) ---
+        const bridgeSentences = [
+            { level: "A1", textBefore: "I really love cooking delicious meals,", textAfter: "I'm absolutely terrible at washing the dishes.", correctWord: "but", options: ["but", "next", "also", "then"] },
+            { level: "A1", textBefore: "We went to a massive museum of art,", textAfter: "we had a delicious dinner in the city center.", correctWord: "after that", options: ["after that", "so", "because", "too"] },
+            { level: "A2", textBefore: "She practiced speaking English daily", textAfter: "pass her upcoming oral examination.", correctWord: "in order to", options: ["in order to", "still", "since", "due to"] },
+            { level: "B1", textBefore: "The concert was successfully held outdoors", textAfter: "the heavy pouring rain and strong winds.", correctWord: "in spite of", options: ["in spite of", "furthermore", "otherwise", "so that"] },
+            { level: "B2", textBefore: "The system crashed several times on Monday;", textAfter: "we had to reboot the corporate server.", correctWord: "consequently", options: ["consequently", "provided that", "even so", "on the whole"] },
+            { level: "C1", textBefore: "He agreed to lead the new project development,", textAfter: "with a slightly restricted timeline and resources.", correctWord: "albeit", options: ["albeit", "hence", "assuming that", "subsequently"] },
+            { level: "B1", textBefore: "Please wear a warm winter coat today,", textAfter: "you might catch a severe cold in this chilly weather.", correctWord: "otherwise", options: ["otherwise", "meanwhile", "at the same time", "yet"] },
+            { level: "C1", textBefore: "We have established three core company values,", textAfter: "integrity, transparency, and deep collaboration.", correctWord: "namely", options: ["namely", "albeit", "supposing", "in short"] }
+        ];
+
+        let bridgeActivePool = [];
+        let bridgeCurrentIndex = 0;
+        let bridgeScoreCount = 0;
+        let bridgeSelectedWord = null;
+
+        function startBridgeGame() {
+            bridgeScoreCount = 0;
+            bridgeCurrentIndex = 0;
+            bridgeSelectedWord = null;
+            document.getElementById('bridge-score').innerText = "0/5";
+
+            document.getElementById('bridge-feedback-box').classList.add('hidden');
+
+            bridgeActivePool = [...bridgeSentences].sort(() => 0.5 - Math.random()).slice(0, 5);
+            loadBridgeSentence();
+
+            announceState("Connector Bridge challenge loaded! Help the car cross by choosing the logically correct connector to link the sentence premises.");
+        }
+
+        function loadBridgeSentence() {
+            getAudioContext();
+            bridgeSelectedWord = null;
+
+            document.getElementById('bridge-feedback-box').classList.add('hidden');
+
+            const gap = document.getElementById('bridge-gap-slot');
+            gap.className = "absolute bottom-0 left-[30%] right-[30%] h-16 border-t-4 border-dashed border-indigo-500 bg-indigo-950/40 flex items-center justify-center transition-all";
+            document.getElementById('bridge-slot-text').innerText = "TAP CONNECTOR BELOW";
+            document.getElementById('bridge-slot-text').className = "text-xs font-extrabold text-indigo-400 tracking-wider";
+
+            const car = document.getElementById('bridge-car');
+            car.style.left = "1rem";
+            car.style.transform = "scale-x(-1)";
+
+            const active = bridgeActivePool[bridgeCurrentIndex];
+            document.getElementById('bridge-difficulty').innerText = `${active.level} Level`;
+
+            document.getElementById('bridge-sentence').innerHTML = `
+                "${active.textBefore} <span class="text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200 inline-block not-italic shadow-sm transition-all animate-pulse" id="sentence-gap-block">[ ??? ]</span> ${active.textAfter}"
+            `;
+
+            const choicesContainer = document.getElementById('bridge-options');
+            choicesContainer.innerHTML = '';
+
+            const shuffledOpts = [...active.options].sort(() => 0.5 - Math.random());
+            shuffledOpts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "bridge-opt-btn p-3 bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-300 focus:ring-2 focus:ring-indigo-500 rounded-xl text-xs font-bold text-slate-700 transition-all shadow-sm outline-none";
+                btn.innerText = opt;
+                btn.setAttribute("aria-label", `Select option connector: ${opt}`);
+                btn.onclick = () => selectBridgeOption(opt, btn);
+                choicesContainer.appendChild(btn);
+            });
+
+            const testBtn = document.getElementById('btn-test-bridge');
+            testBtn.disabled = true;
+            testBtn.className = "px-5 py-2.5 bg-slate-300 text-slate-500 font-bold rounded-xl text-xs cursor-not-allowed transition-all shadow-md";
+
+            announceState(`Bridge Sentence ${bridgeCurrentIndex + 1}. The sentence gap is: ${active.textBefore} ... [blank] ... ${active.textAfter}. Pick an option connector to link these statements.`);
+        }
+
+        function selectBridgeOption(word, btnElement) {
+            bridgeSelectedWord = word;
+
+            document.querySelectorAll('.bridge-opt-btn').forEach(btn => {
+                btn.className = "bridge-opt-btn p-3 bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-300 focus:ring-2 focus:ring-indigo-500 rounded-xl text-xs font-bold text-slate-700 transition-all shadow-sm outline-none";
+            });
+            btnElement.className = "bridge-opt-btn p-3 bg-indigo-50 border-2 border-indigo-500 text-indigo-700 rounded-xl text-xs font-bold transition-all shadow-sm outline-none focus:ring-2 focus:ring-indigo-500";
+
+            document.getElementById('sentence-gap-block').innerText = word;
+            document.getElementById('sentence-gap-block').className = "text-white bg-indigo-600 px-2 py-0.5 rounded border border-indigo-500 inline-block not-italic shadow-sm transition-all";
+
+            document.getElementById('bridge-slot-text').innerText = word.toUpperCase();
+            document.getElementById('bridge-slot-text').className = "text-sm font-extrabold text-white tracking-wider uppercase";
+            document.getElementById('bridge-gap-slot').className = "absolute bottom-0 left-[30%] right-[30%] h-16 border-t-4 border-solid border-emerald-500 bg-emerald-950/30 flex items-center justify-center transition-all";
+
+            const testBtn = document.getElementById('btn-test-bridge');
+            testBtn.disabled = false;
+            testBtn.className = "px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-all shadow-md cursor-pointer";
+
+            announceState(`You placed the connector "${word}" in the gap. Press the Test Bridge button to evaluate your answer.`);
+        }
+
+        function testConnectorBridge() {
+            const active = bridgeActivePool[bridgeCurrentIndex];
+            const isCorrect = (bridgeSelectedWord === active.correctWord);
+
+            document.querySelectorAll('.bridge-opt-btn').forEach(btn => btn.disabled = true);
+            document.getElementById('btn-test-bridge').disabled = true;
+            document.getElementById('btn-test-bridge').className = "px-5 py-2.5 bg-slate-300 text-slate-500 font-bold rounded-xl text-xs cursor-not-allowed transition-all shadow-md";
+
+            playQuizSound(isCorrect);
+            
+            const feedbackBox = document.getElementById('bridge-feedback-box');
+            const feedbackBadge = document.getElementById('bridge-feedback-badge');
+            const feedbackTitle = document.getElementById('bridge-feedback-title');
+            const feedbackText = document.getElementById('bridge-feedback-text');
+
+            feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                bridgeScoreCount++;
+                document.getElementById('bridge-score').innerText = `${bridgeScoreCount}/5`;
+                document.getElementById('bridge-gap-slot').className = "absolute bottom-0 left-[30%] right-[30%] h-16 border-t-4 border-solid border-emerald-500 bg-emerald-500 flex items-center justify-center transition-all shadow-[0_-4px_10px_rgba(16,185,129,0.3)]";
+
+                feedbackBox.className = "p-4 rounded-xl border border-emerald-150 bg-emerald-50/50 text-xs text-emerald-950 space-y-1 transition-all duration-300";
+                feedbackBadge.className = "rounded-lg p-2 font-extrabold text-[10px] uppercase tracking-widest text-white bg-emerald-600 mt-0.5";
+                feedbackBadge.innerText = "SUCCESS";
+                feedbackTitle.innerText = "Brilliant Choice! The connector links the clauses perfectly.";
+                
+                const lookup = rawConnectors.find(c => c.english.toLowerCase() === active.correctWord.toLowerCase());
+                feedbackText.innerHTML = `The connector <strong>"${active.correctWord}"</strong> creates a logically sound transition.<br>
+                <strong>Grammar Breakdown:</strong> ${lookup ? lookup.meaning : 'Serves to smoothly transition and connect concepts in fluent prose.'}<br>
+                <strong>Completed Sentence:</strong> <em>"${active.textBefore} <strong>${active.correctWord}</strong> ${active.textAfter}"</em>`;
+
+                const car = document.getElementById('bridge-car');
+                car.style.left = "100%";
+
+                announceState(`Success! The connector "${active.correctWord}" bridged the sentence correctly. The car has crossed safely!`);
+
+                setTimeout(() => {
+                    advanceBridgeGame();
+                }, 3500);
+            } else {
+                const gapSlot = document.getElementById('bridge-gap-slot');
+                gapSlot.className = "absolute bottom-0 left-[30%] right-[30%] h-16 border-t-4 border-solid border-rose-500 bg-rose-500/80 flex items-center justify-center transition-all animate-bounce";
+                
+                document.getElementById('sentence-gap-block').className = "text-white bg-rose-600 px-2 py-0.5 rounded border border-rose-500 inline-block not-italic shadow-sm";
+
+                feedbackBox.className = "p-4 rounded-xl border border-rose-150 bg-rose-50/50 text-xs text-rose-950 space-y-1 transition-all duration-300";
+                feedbackBadge.className = "rounded-lg p-2 font-extrabold text-[10px] uppercase tracking-widest text-white bg-rose-600 mt-0.5";
+                feedbackBadge.innerText = "COLLAPSE";
+                feedbackTitle.innerText = "The bridge collapsed! That connection was incorrect.";
+                
+                const lookup = rawConnectors.find(c => c.english.toLowerCase() === active.correctWord.toLowerCase());
+                feedbackText.innerHTML = `<strong>"${bridgeSelectedWord}"</strong> is not the right fit. The correct answer was <strong>"${active.correctWord}"</strong>.<br>
+                <strong>Grammar Breakdown:</strong> ${lookup ? lookup.meaning : 'Serves to smoothly transition and connect concepts in fluent prose.'}<br>
+                <strong>Completed Sentence:</strong> <em>"${active.textBefore} <strong>${active.correctWord}</strong> ${active.textAfter}"</em>`;
+
+                announceState(`Oops! "${bridgeSelectedWord}" is incorrect. The correct answer was "${active.correctWord}". The bridge collapsed.`);
+
+                setTimeout(() => {
+                    advanceBridgeGame();
+                }, 3500);
+            }
+        }
+
+        function advanceBridgeGame() {
+            bridgeCurrentIndex++;
+            if (bridgeCurrentIndex < 5) {
+                loadBridgeSentence();
+            } else {
+                showToast(`Bridge challenge complete! You crossed ${bridgeScoreCount} bridges! 🌉`);
+                setTimeout(() => {
+                    startBridgeGame();
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
